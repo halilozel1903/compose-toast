@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-toast/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-toast/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-toast"><img src="https://jitpack.io/v/halilozel1903/compose-toast.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -33,6 +33,14 @@ Captured from the sample app on an Android emulator by CI.
 **Tablet:** toasts stay centered and at most 560 dp wide over a two pane layout.
 
 <img src="docs/screenshots/tablet-light.png" alt="Toasts at the top and bottom of a tablet screen over the sample's two pane layout" width="800">
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/action-dark.png" alt="Toasts with Undo and Retry buttons and a close button, in dark mode" width="260"> <img src="docs/screenshots/top-dark.png" alt="Filled info, success and custom toasts at the top of the screen, in dark mode" width="260">
+
+</details>
 
 ## Features
 
@@ -69,9 +77,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-toast:compose-toast:1.0.0")
+    implementation("com.github.halilozel1903.compose-toast:compose-toast:1.1.0")
     // Pure Kotlin queue and timing only (for JVM/KMP modules or your own UI):
-    // implementation("com.github.halilozel1903.compose-toast:compose-toast-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-toast:compose-toast-core:1.1.0")
 }
 ```
 
@@ -248,9 +256,20 @@ adb shell am start -n io.github.halilozel1903.toast.sample/.MainActivity --es sc
 | `toast` | Compose: `ToastHost`, `ToastState`, `rememberToastState`, `ToastCard`, `ToastDefaults`, `ToastIcons`. Published as `compose-toast` |
 | `sample` | A playground for phone and tablet, with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · Compose animation (`AnimatedVisibility`, springs) · Pointer input (swipe and velocity tracking) · Semantics (live regions, custom actions) · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · Compose animation (`AnimatedVisibility`, springs) · Pointer input (swipe and velocity tracking) · Semantics (live regions, custom actions) · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
